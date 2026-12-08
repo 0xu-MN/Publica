@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Modal, ScrollView } from 'react-native';
 import { X, ChevronLeft, ChevronRight, Plus, Clock, CheckSquare } from 'lucide-react-native';
+import { monthCells, shiftMonth, toggleDone, YearMonth } from '../features/calendar/monthGrid';
 
 interface CalendarModalProps {
     visible: boolean;
@@ -8,6 +9,8 @@ interface CalendarModalProps {
 }
 
 const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+const SAMPLE_MONTH: YearMonth = { year: 2026, month: 1 };
+const SAMPLE_TODAY = 19;
 const EVENTS = [
     { id: 1, date: 19, title: '정부지원사업 서류 마감 (D-2)', time: '오전 10:00', done: false },
     { id: 2, date: 19, title: '네이처 논문 리뷰 작성', time: '오후 2:00', done: false },
@@ -17,28 +20,19 @@ const EVENTS = [
 ];
 
 export const CalendarModal = ({ visible, onClose }: CalendarModalProps) => {
-    const [selectedDate, setSelectedDate] = useState(19);
-    const currentMonth = '2026년 1월';
+    const [selectedDate, setSelectedDate] = useState(SAMPLE_TODAY);
+    const [shown, setShown] = useState<YearMonth>(SAMPLE_MONTH);
+    const [events, setEvents] = useState(EVENTS);
 
-    // Generate calendar grid
-    const getDaysInMonth = () => {
-        const days = [];
-        const firstDay = 3; // January 1, 2026 is Wednesday
+    const isSampleMonth = shown.year === SAMPLE_MONTH.year && shown.month === SAMPLE_MONTH.month;
+    const monthEvents = isSampleMonth ? events : [];
+    const cells = monthCells(shown);
+    const todaysEvents = monthEvents.filter(e => e.date === selectedDate);
 
-        // Empty cells for days before month starts
-        for (let i = 0; i < firstDay; i++) {
-            days.push(null);
-        }
-
-        // Days in month
-        for (let i = 1; i <= 31; i++) {
-            days.push(i);
-        }
-
-        return days;
+    const moveMonth = (delta: number) => {
+        setShown(current => shiftMonth(current, delta));
+        setSelectedDate(1);
     };
-
-    const todaysEvents = EVENTS.filter(e => e.date === selectedDate);
 
     return (
         <Modal
@@ -66,11 +60,11 @@ export const CalendarModal = ({ visible, onClose }: CalendarModalProps) => {
                         <View className="flex-1 p-6 border-r border-white/5">
                             {/* Month Navigation */}
                             <View className="flex-row items-center justify-between mb-6">
-                                <TouchableOpacity className="p-2 hover:bg-white/5 rounded-lg">
+                                <TouchableOpacity onPress={() => moveMonth(-1)} className="p-2 hover:bg-white/5 rounded-lg">
                                     <ChevronLeft size={20} color="#94A3B8" />
                                 </TouchableOpacity>
-                                <Text className="text-white font-bold text-lg">{currentMonth}</Text>
-                                <TouchableOpacity className="p-2 hover:bg-white/5 rounded-lg">
+                                <Text className="text-white font-bold text-lg">{shown.year}년 {shown.month}월</Text>
+                                <TouchableOpacity onPress={() => moveMonth(1)} className="p-2 hover:bg-white/5 rounded-lg">
                                     <ChevronRight size={20} color="#94A3B8" />
                                 </TouchableOpacity>
                             </View>
@@ -88,12 +82,12 @@ export const CalendarModal = ({ visible, onClose }: CalendarModalProps) => {
 
                             {/* Calendar Grid */}
                             <View className="gap-1">
-                                {Array.from({ length: Math.ceil(getDaysInMonth().length / 7) }).map((_, rowIndex) => (
+                                {Array.from({ length: Math.ceil(cells.length / 7) }).map((_, rowIndex) => (
                                     <View key={rowIndex} className="flex-row gap-1">
-                                        {getDaysInMonth().slice(rowIndex * 7, (rowIndex + 1) * 7).map((day, colIndex) => {
-                                            const hasEvents = day && EVENTS.some(e => e.date === day);
+                                        {cells.slice(rowIndex * 7, (rowIndex + 1) * 7).map((day, colIndex) => {
+                                            const hasEvents = day && monthEvents.some(e => e.date === day);
                                             const isSelected = day === selectedDate;
-                                            const isToday = day === 19;
+                                            const isToday = isSampleMonth && day === SAMPLE_TODAY;
 
                                             return (
                                                 <TouchableOpacity
@@ -141,7 +135,7 @@ export const CalendarModal = ({ visible, onClose }: CalendarModalProps) => {
                                         {todaysEvents.map((event) => (
                                             <View key={event.id} className="bg-[#1E293B] p-4 rounded-xl border border-white/5">
                                                 <View className="flex-row items-start gap-3">
-                                                    <TouchableOpacity className={`w-5 h-5 rounded border-2 mt-0.5 ${event.done ? 'bg-green-500 border-green-500' : 'border-slate-600'}`}>
+                                                    <TouchableOpacity onPress={() => setEvents(current => toggleDone(current, event.id))} className={`w-5 h-5 rounded border-2 mt-0.5 ${event.done ? 'bg-green-500 border-green-500' : 'border-slate-600'}`}>
                                                         {event.done && <CheckSquare size={12} color="#fff" />}
                                                     </TouchableOpacity>
                                                     <View className="flex-1">

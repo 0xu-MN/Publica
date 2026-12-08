@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import {
     View, Text, Pressable, ScrollView, Linking, TouchableOpacity,
-    Modal, Platform, StyleSheet, Share
+    Modal, Platform, StyleSheet
 } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { X, Bookmark, MessageCircle, Share2, Heart, Sparkles, ExternalLink, Clock } from 'lucide-react-native';
 import { useAuth } from '../contexts/AuthContext';
+import { shareInsight } from '../utils/shareInsight';
 
 interface InsightGalleryModalProps {
     item: any | null;
@@ -50,17 +51,7 @@ export const InsightGalleryModal: React.FC<InsightGalleryModalProps> = ({
         if (onToggleScrap) onToggleScrap(item, next);
     };
 
-    const handleShare = async () => {
-        if (Platform.OS === 'web') {
-            if (navigator.share) {
-                navigator.share({ title: item.title, text: cleanSummary });
-            } else {
-                navigator.clipboard?.writeText(item.title + '\n' + cleanSummary);
-            }
-        } else {
-            await Share.share({ title: item.title, message: cleanSummary });
-        }
-    };
+    const handleShare = () => shareInsight(item.title, cleanSummary);
 
     return (
         <Modal visible={visible} animationType="fade" transparent onRequestClose={onClose} statusBarTranslucent>

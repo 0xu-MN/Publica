@@ -1,5 +1,6 @@
+import { crossAlert } from '../utils/crossAlert';
 import React, { useState } from 'react';
-import { View, Text, Modal, TouchableOpacity, TextInput, ScrollView, Switch, KeyboardAvoidingView, Platform, Image, Alert } from 'react-native';
+import { View, Text, Modal, TouchableOpacity, TextInput, ScrollView, Switch, KeyboardAvoidingView, Platform, Image } from 'react-native';
 import { X, Image as ImageIcon, CheckCircle2, ChevronDown } from 'lucide-react-native';
 import { COMMUNITY_CATEGORIES, CommunityCategory } from '../data/mockData';
 // import * as ImagePicker from 'expo-image-picker'; // Removed to fix crash
@@ -20,7 +21,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ visible, onClo
     const [images, setImages] = useState<string[]>([]);
 
     const pickImage = async () => {
-        Alert.alert('알림', '이미지 선택을 위해 expo-image-picker 패키지 설치가 필요합니다.\n지금은 더미 기능으로 동작합니다.');
+        crossAlert('알림', '이미지 선택을 위해 expo-image-picker 패키지 설치가 필요합니다.\n지금은 더미 기능으로 동작합니다.');
         // Mock image for demo if needed, or just nothing.
         // setImages([...images, 'https://via.placeholder.com/150']);
     };

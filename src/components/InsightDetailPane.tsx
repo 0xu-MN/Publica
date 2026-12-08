@@ -3,6 +3,7 @@ import { View, Text, Pressable, ScrollView, Linking } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { X, ExternalLink, Sparkles, Share2, Bookmark, Clock, ArrowRight } from 'lucide-react-native';
+import { shareInsight } from '../utils/shareInsight';
 
 interface InsightDetailPaneProps {
     item: any;
@@ -56,7 +57,7 @@ export const InsightDetailPane: React.FC<InsightDetailPaneProps> = ({ item, onCl
                             fill={isBookmarked ? "#7C3AED" : "none"}
                         />
                     </Pressable>
-                    <Pressable style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.9)', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#E2E8F0' }}>
+                    <Pressable style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.9)', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#E2E8F0' }} onPress={() => shareInsight(item.title, cleanSummary)}>
                         <Share2 size={18} color="#64748B" />
                     </Pressable>
                     <Pressable style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.9)', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#E2E8F0' }} onPress={onClose}>

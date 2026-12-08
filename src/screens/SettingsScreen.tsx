@@ -1,5 +1,6 @@
+import { crossAlert } from '../utils/crossAlert';
 import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Switch, Alert, Modal, StyleSheet, StatusBar } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Switch, Modal, StyleSheet, StatusBar } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../contexts/AuthContext';
 import { Bell, LogOut, Save, ShieldCheck, UserCog } from 'lucide-react-native';
@@ -43,12 +44,12 @@ export const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
             }));
             setTimeout(() => {
                 setLoading(false);
-                Alert.alert('성공', '설정이 저장되었습니다.');
+                crossAlert('성공', '설정이 저장되었습니다.');
             }, 500);
         } catch (e) {
             console.error(e);
             setLoading(false);
-            Alert.alert('오류', '설정 저장에 실패했습니다.');
+            crossAlert('오류', '설정 저장에 실패했습니다.');
         }
     };
 

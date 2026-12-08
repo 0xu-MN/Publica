@@ -255,6 +255,7 @@ export const WorkspaceLayout = ({ onClose }: WorkspaceLayoutProps) => {
             case 'projects':
                 return (
                     <MyProjectsView
+                        onStartProject={() => setActiveTab('grants')}
                         onNavigateToFlow={(session: any) => {
                             useProjectStore.getState().setProject(null, {
                                 id: session.id,

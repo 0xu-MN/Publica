@@ -1,5 +1,6 @@
+import { crossAlert } from '../../utils/crossAlert';
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Alert, RefreshControl, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, RefreshControl, StyleSheet } from 'react-native';
 import { Folder, Clock, FileText, ChevronRight, Trash2, FolderOpen } from 'lucide-react-native';
 import { supabase } from '../../lib/supabase';
 
@@ -36,7 +37,7 @@ export const FilesView = ({ onOpenProject }: FilesViewProps) => {
     useEffect(() => { fetchProjects(); }, []);
 
     const handleDelete = async (id: string) => {
-        Alert.alert("프로젝트 삭제", "정말 삭제하시겠습니까?", [
+        crossAlert("프로젝트 삭제", "정말 삭제하시겠습니까?", [
             { text: "취소", style: "cancel" },
             {
                 text: "삭제", style: "destructive",
@@ -52,7 +53,7 @@ export const FilesView = ({ onOpenProject }: FilesViewProps) => {
         if (onOpenProject) {
             onOpenProject(session);
         } else {
-            Alert.alert("알림", "워크스페이스 탭에서 '불러오기' 기능을 사용해주세요.");
+            crossAlert("알림", "워크스페이스 탭에서 '불러오기' 기능을 사용해주세요.");
         }
     };
 

@@ -246,7 +246,9 @@ export const InsightPageView: React.FC<InsightPageViewProps> = ({
 
                 {recentPosts.length === 0 && (
                     <View style={styles.emptyWrap}>
-                        <Text style={styles.emptyText}>검색 결과가 없습니다.</Text>
+                        <Text style={styles.emptyText}>
+                            {searchQuery.trim() ? '검색 결과가 없습니다.' : '아직 등록된 게시물이 없습니다.'}
+                        </Text>
                     </View>
                 )}
 

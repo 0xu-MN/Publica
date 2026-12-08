@@ -16,6 +16,8 @@ import Footer from '../../Footer';
 
 export const PricingPage: React.FC<PricingPageProps> = ({ onSelectPlan, currentPlan = 'free', onRequireAuth }) => {
     const { user } = useAuth();
+    // A guest has no plan yet, so Free stays selectable and leads to sign-up.
+    const isFreeCurrent = !!user && currentPlan === 'free';
     const colorScheme = useColorScheme();
     const isDark = colorScheme === 'dark';
 
@@ -128,11 +130,11 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onSelectPlan, currentP
 
                     <TouchableOpacity
                         style={[styles.planBtn, styles.planBtnFree]}
-                        onPress={() => onSelectPlan?.('free')}
-                        disabled={currentPlan === 'free'}
+                        onPress={() => (user ? onSelectPlan?.('free') : onRequireAuth?.())}
+                        disabled={isFreeCurrent}
                     >
                         <Text style={styles.planBtnFreeText}>
-                            {currentPlan === 'free' ? '사용 중인 플랜' : '무료로 시작'}
+                            {isFreeCurrent ? '사용 중인 플랜' : '무료로 시작'}
                         </Text>
                     </TouchableOpacity>
 

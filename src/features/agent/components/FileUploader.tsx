@@ -1,5 +1,6 @@
+import { crossAlert } from '../../../utils/crossAlert';
 import React, { useState, forwardRef, useImperativeHandle } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Platform } from 'react-native';
 import { UploadCloud, FileText, CheckCircle, X } from 'lucide-react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import { supabase } from '../../../lib/supabase';
@@ -142,7 +143,7 @@ export const FileUploader = forwardRef<FileUploaderRef, FileUploaderProps>(({ on
                 clearInterval(pollInterval);
                 setUploading(false);
                 setStatusMessage("분석 완료!");
-                Alert.alert("성공", "문서 분석이 완료되었습니다.");
+                crossAlert("성공", "문서 분석이 완료되었습니다.");
                 // 🌟 Pass URL back to parent
                 onUploadComplete(checkData.markdown, fileUrl);
             } else if (checkData.status === 'FAILED') {
@@ -150,7 +151,7 @@ export const FileUploader = forwardRef<FileUploaderRef, FileUploaderProps>(({ on
                 handleError(new Error("AI Analysis Failed"));
             } else if (attempts > 90) { // 3분 타임아웃
                 clearInterval(pollInterval);
-                Alert.alert("시간 초과", "분석 시간이 너무 오래 걸립니다.");
+                crossAlert("시간 초과", "분석 시간이 너무 오래 걸립니다.");
                 setUploading(false);
             }
         }, 2000); // 2초마다 체크
@@ -158,7 +159,7 @@ export const FileUploader = forwardRef<FileUploaderRef, FileUploaderProps>(({ on
 
     const handleError = (e: any) => {
         console.error("❌ Error:", e);
-        Alert.alert("오류", e.message || "알 수 없는 오류가 발생했습니다.");
+        crossAlert("오류", e.message || "알 수 없는 오류가 발생했습니다.");
         setUploading(false);
         setFileName(null);
     };

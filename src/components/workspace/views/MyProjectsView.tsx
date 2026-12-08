@@ -11,6 +11,7 @@ import Footer from '../../Footer';
 // ═══════════════════════════════════════════════════
 
 interface MyProjectsViewProps {
+    onStartProject: () => void;
     onNavigateToFlow?: (session: any) => void;
     onNavigateToEdit?: (session: any) => void;
 }
@@ -27,7 +28,7 @@ interface ProjectSession {
     created_at?: string;
 }
 
-export const MyProjectsView = ({ onNavigateToFlow, onNavigateToEdit }: MyProjectsViewProps) => {
+export const MyProjectsView = ({ onNavigateToFlow, onNavigateToEdit, onStartProject }: MyProjectsViewProps) => {
     const [projects, setProjects] = useState<ProjectSession[]>([]);
     const [loading, setLoading] = useState(true);
     const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
@@ -129,7 +130,7 @@ export const MyProjectsView = ({ onNavigateToFlow, onNavigateToEdit }: MyProject
                             공고를 탐색하여 당신만의 전략 분석을 시작해보세요.{'\n'}
                             Publica AI가 든든한 연구 파트너가 되어드립니다.
                         </Text>
-                        <TouchableOpacity className="mt-8 bg-[#7C3AED] px-8 py-4 rounded-2xl shadow-xl shadow-[#7C3AED]/20">
+                        <TouchableOpacity onPress={onStartProject} className="mt-8 bg-[#7C3AED] px-8 py-4 rounded-2xl shadow-xl shadow-[#7C3AED]/20">
                             <Text className="text-white font-black uppercase text-xs tracking-widest">첫 프로젝트 시작하기</Text>
                         </TouchableOpacity>
                     </View>

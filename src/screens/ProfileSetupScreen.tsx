@@ -1,3 +1,4 @@
+import { crossAlert } from '../utils/crossAlert';
 import React, { useState, useEffect } from 'react';
 import {
     View,
@@ -6,7 +7,6 @@ import {
     TouchableOpacity,
     ScrollView,
     TextInput,
-    Alert,
     SafeAreaView,
     ActivityIndicator,
     Modal
@@ -256,10 +256,10 @@ export const ProfileSetupScreen = ({ isEditing = false, onClose }: ProfileSetupP
             setBizStatus(null);
             if (e?.message === 'TIMEOUT') {
                 setBizError('국세청 서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.');
-                Alert.alert('알림', '국세청 서버 응답이 지연되고 있습니다 (15초 초과).\n잠시 후 다시 시도해주세요.');
+                crossAlert('알림', '국세청 서버 응답이 지연되고 있습니다 (15초 초과).\n잠시 후 다시 시도해주세요.');
             } else {
                 setBizError('정보를 자동으로 불러오는 데 실패했습니다.');
-                Alert.alert('알림', '정보를 자동으로 불러오는 데 실패했습니다. 직접 입력해주세요.');
+                crossAlert('알림', '정보를 자동으로 불러오는 데 실패했습니다. 직접 입력해주세요.');
             }
         } finally {
             setIsAutoFilling(false);
@@ -269,7 +269,7 @@ export const ProfileSetupScreen = ({ isEditing = false, onClose }: ProfileSetupP
     const fetchBusinessInfoByNumber = () => {
         const raw = businessRegNo.replace(/[-\s]/g, '');
         if (!raw || raw.length !== 10) {
-            Alert.alert('알림', '사업자등록번호 10자리를 입력해주세요.\n예: 1234567890 또는 123-45-67890');
+            crossAlert('알림', '사업자등록번호 10자리를 입력해주세요.\n예: 1234567890 또는 123-45-67890');
             return;
         }
         setBizVerified(false);
@@ -301,7 +301,7 @@ export const ProfileSetupScreen = ({ isEditing = false, onClose }: ProfileSetupP
     const handleSave = async () => {
         if (!user || !userType) return;
         if (!isFormValid()) {
-            Alert.alert('알림', '필수 항목을 모두 입력해주세요.');
+            crossAlert('알림', '필수 항목을 모두 입력해주세요.');
             return;
         }
 
@@ -361,13 +361,13 @@ export const ProfileSetupScreen = ({ isEditing = false, onClose }: ProfileSetupP
             setProfileState(updates);
             if (onClose) onClose();
 
-            Alert.alert(
+            crossAlert(
                 isEditing ? '수정 완료' : '환영합니다!',
                 isEditing ? '프로필이 업데이트되었습니다.' : '프로필 설정이 완료되었습니다.'
             );
         } catch (e: any) {
             console.error('Save Profile Error:', e);
-            Alert.alert('오류', `프로필 저장 중 문제가 발생했습니다: ${e.message}`);
+            crossAlert('오류', `프로필 저장 중 문제가 발생했습니다: ${e.message}`);
         } finally {
             setIsSaving(false);
         }
@@ -503,7 +503,7 @@ export const ProfileSetupScreen = ({ isEditing = false, onClose }: ProfileSetupP
                                                         style={[styles.dropdown, { flex: 1 }]}
                                                         onPress={() => {
                                                             if (!sido) {
-                                                                Alert.alert('알림', '시/도를 먼저 선택해주세요.');
+                                                                crossAlert('알림', '시/도를 먼저 선택해주세요.');
                                                                 return;
                                                             }
                                                             setPickerModal({ visible: true, type: 'sigungu' })

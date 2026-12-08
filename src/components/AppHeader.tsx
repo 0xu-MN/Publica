@@ -161,7 +161,11 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                                         </View>
                                         <ScrollView style={{ maxHeight: 280 }}>
                                             {notifications.map((item) => (
-                                                <TouchableOpacity key={item.id} style={[styles.dropdownItem, !item.isRead && { backgroundColor: '#7C3AED05' }]}>
+                                                <TouchableOpacity
+                                                    key={item.id}
+                                                    style={[styles.dropdownItem, !item.isRead && { backgroundColor: '#7C3AED05' }]}
+                                                    onPress={() => setNotifications(prev => prev.map(n => (n.id === item.id ? { ...n, isRead: true } : n)))}
+                                                >
                                                     <View style={[styles.notifIcon, item.type === 'like' ? { backgroundColor: '#FEE2E2' } : { backgroundColor: '#F5F3FF' }]}>
                                                         {item.type === 'like'
                                                             ? <Icons.Heart size={13} color="#EF4444" fill="#EF4444" />

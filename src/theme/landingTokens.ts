@@ -43,6 +43,8 @@ export const LAYOUT = {
     frameWidth: 1920,
     contentWidth: 1420,
     headerHeight: 80,
+    /** 디자인 원본을 배포본 크기(제목 38px, 카드 1000px)에 맞추는 배율 상한 */
+    desktopMaxScale: 0.8,
     headerLogoLeft: 160,
     headerRight: 78,
 } as const;

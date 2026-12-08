@@ -187,7 +187,7 @@ export const GrantList = ({ onBack, onSelectGrant }: GrantListProps) => {
                         <View style={styles.tagContainer}>
                             <View style={styles.tag}><Text style={styles.tagText}>{item.tech_field}</Text></View>
                         </View>
-                        <TouchableOpacity style={styles.actionBtn}>
+                        <TouchableOpacity style={styles.actionBtn} onPress={() => openDetail(item)}>
                             <ArrowRight size={18} color="#3B82F6" />
                         </TouchableOpacity>
                     </View>

@@ -1,5 +1,6 @@
+import { crossAlert } from '../utils/crossAlert';
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, ScrollView, SafeAreaView, StatusBar, TouchableOpacity, useWindowDimensions, FlatList, TextInput, Animated, Easing, Alert, Modal, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, SafeAreaView, StatusBar, TouchableOpacity, useWindowDimensions, FlatList, TextInput, Animated, Easing, Modal, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { InsightCard } from '../components/InsightCard';
 import { fetchAICards, AICardNews, getScrappedIds, toggleScrap } from '../services/newsService';
@@ -72,7 +73,7 @@ export const FeedScreen = ({ initialCategory = '전체' }: FeedScreenProps) => {
 
     const handleScrap = async (item: any) => {
         if (!user) {
-            Alert.alert('로그인 필요', '스크랩 하려면 로그인이 필요합니다.');
+            crossAlert('로그인 필요', '스크랩 하려면 로그인이 필요합니다.');
             setAuthModalVisible(true);
             return;
         }
@@ -359,7 +360,7 @@ export const FeedScreen = ({ initialCategory = '전체' }: FeedScreenProps) => {
                         result={selectedAnalysisResult}
                         onClose={() => setSelectedAnalysisResult(null)}
                         onOpenDraft={async (content) => {
-                            if (!user) { Alert.alert('로그인 필요', '프로젝트를 생성하려면 로그인이 필요합니다.'); return; }
+                            if (!user) { crossAlert('로그인 필요', '프로젝트를 생성하려면 로그인이 필요합니다.'); return; }
                             const initialSession = {
                                 id: 'project-' + Date.now(),
                                 title: selectedProgram?.title || 'New Project',

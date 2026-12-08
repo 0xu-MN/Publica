@@ -3,6 +3,8 @@ import { Modal, Text, View, Pressable, Platform, Image } from 'react-native';
 import { useAuth } from '../contexts/AuthContext';
 import { X } from 'lucide-react-native';
 import Animated, { SlideInDown } from 'react-native-reanimated';
+import { LegalModal } from './legal/LegalModal';
+import { LegalType } from './legal/legalContent';
 
 interface AuthModalProps {
     visible: boolean;
@@ -11,6 +13,7 @@ interface AuthModalProps {
 
 export const AuthModal: React.FC<AuthModalProps> = ({ visible, onClose }) => {
     const { signInWithGoogle, signInWithKakao } = useAuth();
+    const [legalType, setLegalType] = React.useState<LegalType | null>(null);
 
     const handleGoogleLogin = async () => {
         try {
@@ -114,9 +117,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ visible, onClose }) => {
                     </View>
 
                     <Text className="text-[12px] text-[#94A3B8] text-center px-4 leading-[18px]">
-                        로그인 시 PUBLICA의 <Text className="underline font-medium text-[#7C3AED]">서비스 이용약관</Text> 및 <Text className="underline font-medium text-[#7C3AED]">개인정보 처리방침</Text>에 동의하게 됩니다.
+                        로그인 시 PUBLICA의 <Text accessibilityRole="link" onPress={() => setLegalType('terms')} className="underline font-medium text-[#7C3AED]">서비스 이용약관</Text> 및 <Text accessibilityRole="link" onPress={() => setLegalType('privacy')} className="underline font-medium text-[#7C3AED]">개인정보 처리방침</Text>에 동의하게 됩니다.
                     </Text>
                 </Animated.View>
+
+                <LegalModal type={legalType} onClose={() => setLegalType(null)} />
             </View>
         </Modal>
     );

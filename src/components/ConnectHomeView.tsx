@@ -421,7 +421,7 @@ export const ConnectHomeView: React.FC<ConnectHomeViewProps> = ({
                                 contentContainerStyle={{ gap: 16, paddingHorizontal: 2 }}
                             >
                                 {insightNews.map((item: any, i: number) => (
-                                    <TouchableOpacity key={item.id ?? i} style={styles.insightCard} activeOpacity={0.85}>
+                                    <TouchableOpacity key={item.id ?? i} style={styles.insightCard} activeOpacity={0.85} onPress={onNavigateToInsight}>
                                         <View style={styles.insightImgWrap}>
                                             <Image
                                                 source={{ uri: item.imageUrl }}
