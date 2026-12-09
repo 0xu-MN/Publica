@@ -85,7 +85,8 @@ export function HeroSection({ compact, scale, width, onStart }: SectionProps & {
     return (
         <ScaledStage width={1420} height={900} scale={scale}>
             <View style={{ position: 'absolute', left: 287, top: 150, width: 1133, height: 680, borderRadius: 40, overflow: 'hidden' }}>
-                <Image source={HERO_IMAGE} resizeMode="cover" style={{ width: 1133, height: 680 }} />
+                {/* 사진을 2px 안쪽에 둬서 왼쪽 가장자리가 페이드 밖으로 비치는 세로줄을 막는다. */}
+                <Image source={HERO_IMAGE} resizeMode="cover" style={{ marginLeft: 2, width: 1131, height: 680 }} />
                 <LinearGradient colors={FADE} locations={[0, 0.45, 1]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={{ position: 'absolute', left: -2, top: -2, bottom: -2, width: 272 }} />
             </View>
             <View style={at(277)}><Badge /></View>

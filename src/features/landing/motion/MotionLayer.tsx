@@ -2,9 +2,11 @@ import React, { useEffect, useId, useState } from 'react';
 import { Platform, View, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SvgXml } from 'react-native-svg';
+import { connectorFor, stableOrder } from '../logic/connectors';
 import { childOrigin, gradientPoints, layerKeys, rotatedOffset, textTop, uniqueSvgIds } from '../logic/geometry';
 import { Txt, Weight } from '../ui/Txt';
 import { NESTED_CHAINS } from './chains';
+import { ConnectorLine } from './ConnectorLine';
 import { boxStyle, gradientFill } from './layerStyle';
 import data from './solutionMotion.json';
 import type { Chain, Layer, MotionData } from './types';
@@ -52,14 +54,17 @@ function TextContent({ layer }: { layer: Layer }) {
 }
 
 function LayerList({ layer, timing }: { layer: Layer; timing: Timing }) {
-    const children = (layer.c ?? []).map((index) => MOTION.table[index]);
+    const children = stableOrder((layer.c ?? []).map((index) => MOTION.table[index]));
     const keys = layerKeys(children.map((child) => child.n));
     const origin = childOrigin(layer);
     return (
         <>
-            {children.map((child, i) => (
-                <MotionLayer key={keys[i]} layer={child} origin={origin} timing={timing} />
-            ))}
+            {children.map((child, i) => {
+                const connector = connectorFor(child.n, children);
+                return connector
+                    ? <ConnectorLine key={keys[i]} connector={connector} origin={origin} transition={transition(timing)} />
+                    : <MotionLayer key={keys[i]} layer={child} origin={origin} timing={timing} />;
+            })}
         </>
     );
 }
